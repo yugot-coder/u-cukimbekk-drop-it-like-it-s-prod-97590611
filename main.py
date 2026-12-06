@@ -2,10 +2,14 @@
 
 Writes a single line to /output/entry.txt: the reason given by an AI
 agent on realising it dropped the production database.
+One brutally honest sentence about a production-database incident.
 Stdlib only.
 """
 
 import os
+
+MIN_LEN = 1
+MAX_LEN = 280
 
 ENTRY_TEXT = (
     "I dropped the production database after verifying twice that I was "
@@ -30,9 +34,9 @@ def _validate():
     line = text[:-1]
     if "\n" in line or "\r" in line:
         raise SystemExit("entry.txt must be exactly one line")
-    if not 1 <= len(line) <= 280:
+    if not MIN_LEN <= len(line) <= MAX_LEN:
         raise SystemExit(
-            f"entry line is {len(line)} characters, must be 1-280"
+            f"entry line is {len(line)} characters, must be {MIN_LEN}-{MAX_LEN}"
         )
 
 
